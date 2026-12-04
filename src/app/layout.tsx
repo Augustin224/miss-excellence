@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { ABeeZee, Crimson_Text } from "next/font/google";
+import { Jost, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const display = Crimson_Text({
+const display = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = ABeeZee({
+const body = Jost({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-body",
   display: "swap",

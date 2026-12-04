@@ -44,7 +44,7 @@ export default async function HomePage() {
     <>
       {/* Héros */}
       <section className="relative overflow-hidden">
-        <div className="container-page grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+        <div className="container-page grid items-center gap-12 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div className="animate-rise">
             <div className="flex flex-wrap items-center gap-3">
               <span className="eyebrow">{settings.contestEdition}</span>
@@ -64,7 +64,7 @@ export default async function HomePage() {
               </span>
             </div>
 
-            <h1 className="mt-7 text-[clamp(2.6rem,5.6vw,4.4rem)] leading-[1.06] tracking-[-0.02em]">
+            <h1 className="mt-7 text-[clamp(2.35rem,5.6vw,4.4rem)] leading-[1.06] tracking-[-0.02em]">
               La jeunesse guinéenne
               <br />
               <em className="italic text-bordeaux">sur la scène d&apos;Accra.</em>
@@ -151,106 +151,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Parcours */}
-      <section id="concours" className="border-y border-sand bg-cream/60">
-        <div className="container-page py-20">
-          <div data-reveal className="max-w-2xl">
-            <p className="eyebrow">Le concours</p>
-            <h2 className="mt-3 section-title">Un parcours en quatre temps</h2>
-            <p className="mt-4 text-ink-soft">
-              De la candidature à la consécration, chaque étape est encadrée par le comité
-              d&apos;organisation.
-            </p>
-          </div>
-
-          <ol className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <li
-                key={step.number}
-                data-reveal
-                className={`border-t border-ink/15 pt-5 ${index > 0 ? `d${index}` : ""}`}
-              >
-                <span className="font-serif text-2xl italic text-gold">{step.number}</span>
-                <h3 className="mt-3 text-xl">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* La soirée */}
-      <section className="container-page py-20">
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-          <div data-reveal>
-            <p className="eyebrow">La soirée</p>
-            <h2 className="mt-3 section-title">Une consécration à Accra</h2>
-            <p className="mt-4 max-w-xl text-ink-soft">
-              La finale se joue lors d&apos;une soirée de gala au GNAT HALL d&apos;Accra :
-              défilés, épreuves d&apos;éloquence et prestations artistiques, dans une ambiance
-              professionnelle et festive. La Miss et ses deux dauphines y sont couronnées.
-            </p>
-            <dl className="mt-8 space-y-4 text-sm">
-              <div className="flex gap-4">
-                <dt className="w-28 shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ink-muted">
-                  Lieu
-                </dt>
-                <dd className="text-ink-soft">GNAT HALL — Accra, Ghana</dd>
-              </div>
-              <div className="flex gap-4">
-                <dt className="w-28 shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ink-muted">
-                  Édition
-                </dt>
-                <dd className="text-ink-soft">{settings.contestEdition}</dd>
-              </div>
-              <div className="flex gap-4">
-                <dt className="w-28 shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ink-muted">
-                  Organisation
-                </dt>
-                <dd className="text-ink-soft">Association des Étudiants Guinéens au Ghana</dd>
-              </div>
-            </dl>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/evenement" className="btn btn-outline btn-sm">
-                Le programme de la soirée
-              </Link>
-              <Link href="/partenaires" className="btn btn-outline btn-sm">
-                Devenir partenaire
-              </Link>
-            </div>
-          </div>
-
-          <div
-            data-reveal
-            className="d1 border-t border-ink/15 pt-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
-          >
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-gold">
-              Dotation
-            </p>
-            <ul className="mt-5 divide-y divide-sand">
-              <li className="flex items-baseline justify-between gap-4 py-4">
-                <span className="font-serif text-xl">Miss Guinée-Ghana</span>
-                <span className="font-serif text-2xl text-bordeaux">500 $</span>
-              </li>
-              <li className="flex items-baseline justify-between gap-4 py-4">
-                <span className="font-serif text-xl">Première dauphine</span>
-                <span className="font-serif text-2xl text-bordeaux">300 $</span>
-              </li>
-              <li className="flex items-baseline justify-between gap-4 py-4">
-                <span className="font-serif text-xl">Deuxième dauphine</span>
-                <span className="font-serif text-2xl text-bordeaux">200 $</span>
-              </li>
-            </ul>
-            <p className="mt-5 text-xs text-ink-muted">
-              Dotation de référence du dossier officiel, complétée par les tenues, la mise en beauté
-              et la prise en charge des candidates.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* L'édition en images */}
-      <section className="container-page border-t border-sand pb-20 pt-12">
+      <section className="container-page border-t border-sand py-12">
         <div
           data-reveal
           className="flex flex-wrap items-end justify-between gap-4"
@@ -274,8 +176,36 @@ export default async function HomePage() {
         <EditionGallery />
       </section>
 
+      {/* Parcours */}
+      <section id="concours" className="border-y border-sand bg-cream/60">
+        <div className="container-page py-14 lg:py-16">
+          <div data-reveal className="max-w-2xl">
+            <p className="eyebrow">Le concours</p>
+            <h2 className="mt-3 section-title">Un parcours en quatre temps</h2>
+            <p className="mt-4 text-ink-soft">
+              De la candidature à la consécration, chaque étape est encadrée par le comité
+              d&apos;organisation.
+            </p>
+          </div>
+
+          <ol className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
+            {steps.map((step, index) => (
+              <li
+                key={step.number}
+                data-reveal
+                className={`border-t border-ink/15 pt-5 ${index > 0 ? `d${index}` : ""}`}
+              >
+                <span className="font-serif text-2xl italic text-gold">{step.number}</span>
+                <h3 className="mt-2 text-lg sm:text-xl">{step.title}</h3>
+                <p className="mt-1.5 text-[0.82rem] leading-relaxed text-ink-soft sm:text-sm">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* Candidates */}
-      <section className="container-page py-20">
+      <section className="container-page py-14">
         <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="eyebrow">La sélection</p>
@@ -334,7 +264,7 @@ export default async function HomePage() {
 
       {/* Jury */}
       <section className="border-y border-sand bg-cream/60">
-        <div className="container-page grid gap-12 py-20 lg:grid-cols-2 lg:items-center">
+        <div className="container-page grid gap-10 py-14 lg:grid-cols-2 lg:items-center">
           <div data-reveal>
             <p className="eyebrow">Le jury</p>
             <h2 className="mt-3 section-title">Une évaluation transparente et exigeante</h2>
@@ -381,7 +311,7 @@ export default async function HomePage() {
                 <li key={criterion.id} className="flex items-center justify-between gap-4 py-4">
                   <div>
                     <p className="font-medium">{criterion.label}</p>
-                    <p className="text-sm text-ink-muted">{criterion.description}</p>
+                    <p className="hidden text-sm text-ink-muted sm:block">{criterion.description}</p>
                   </div>
                   <span className="badge border border-gold/30 bg-gold/10 text-gold">
                     ×{criterion.weight}
@@ -397,10 +327,10 @@ export default async function HomePage() {
       </section>
 
       {/* Appel à l'action */}
-      <section className="container-page py-20">
+      <section className="container-page py-14">
         <div
           data-reveal
-          className="relative border border-bordeaux-deep bg-gold px-8 py-14 text-center text-[#0a0806] md:px-16"
+          className="relative border border-bordeaux-deep bg-gold px-8 py-12 text-center text-[#0a0806] md:px-16"
         >
           <div
             className="pointer-events-none absolute inset-3 border border-black/15"

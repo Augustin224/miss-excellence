@@ -21,12 +21,12 @@ const photos = [
 export function EditionGallery() {
   return (
     <>
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="-mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
         {photos.map((photo, index) => (
           <figure
             key={photo.src}
             data-reveal
-            className={`group border border-sand bg-cream/60 ${index === 1 ? "d1" : index === 2 ? "d2" : ""}`}
+            className={`group w-[82%] shrink-0 snap-center border border-sand bg-cream/60 sm:w-auto ${index === 1 ? "d1" : index === 2 ? "d2" : ""}`}
           >
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image

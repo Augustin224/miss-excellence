@@ -17,8 +17,8 @@
   --color-night: #050403;
   --color-black-soft: #0f0b06;
 
-  --font-serif: var(--font-display), "Crimson Text", Georgia, serif;
-  --font-sans: var(--font-body), "ABeeZee", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-body), "Jost", ui-sans-serif, system-ui, sans-serif;
 
   --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.35);
   --shadow-soft: 0 30px 80px -60px rgba(0, 0, 0, 0.9);
