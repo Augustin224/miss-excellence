@@ -52,9 +52,11 @@ export default async function ReglementPage() {
             Des votes supplémentaires peuvent être achetés par mobile money (Orange Money Guinée,
             MTN MoMo Ghana) ou par carte bancaire internationale (Visa, Mastercard). Le votant paie
             le montant exact du pack choisi, puis renseigne l&apos;identifiant de transaction : le
-            comité vérifie le montant réellement reçu et crédite les votes sous 24 heures. Un
-            identifiant de transaction ne peut être utilisé qu&apos;une seule fois. Si le montant
-            reçu ne correspond pas au pack, la commande n&apos;est pas créditée. Pour les cartes, un
+            comité vérifie le montant réellement reçu et crédite les votes sous 24 heures. Le
+            nombre de votes est déterminé par le montant reçu : 5 000 GNF = 1 vote, 20 000 GNF = 5
+            votes, 35 000 GNF = 10 votes. Un identifiant de transaction ne peut être utilisé
+            qu&apos;une seule fois. Si le montant ne correspond à aucun pack, la commande n&apos;est
+            pas créditée. Pour les cartes, un
             lien de paiement sécurisé est transmis par WhatsApp depuis n&apos;importe quel pays. Les
             votes achetés s&apos;ajoutent aux likes et ne sont pas soumis à la limite d&apos;un like
             par navigateur. Les achats sont définitifs et non remboursables, sauf défaillance

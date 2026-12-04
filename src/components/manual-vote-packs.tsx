@@ -19,9 +19,7 @@ export function ManualVotePacks({
   candidateName: string;
   packs: VotePack[];
 }) {
-  const [selected, setSelected] = useState(
-    packs.find((pack) => pack.highlight)?.id ?? packs[0]?.id ?? "",
-  );
+  const [selected, setSelected] = useState(packs[0]?.id ?? "");
   const [operator, setOperator] = useState<ManualOperator>(MANUAL_OPERATORS[0]);
   const [email, setEmail] = useState("");
   const [transactionId, setTransactionId] = useState("");
@@ -143,8 +141,9 @@ export function ManualVotePacks({
               .
             </p>
             <p className="mt-1 text-xs text-ink-soft">
-              C&apos;est ce montant exact qui détermine le nombre de votes. Un montant inférieur ne
-              donne pas plus de votes : la commande sera refusée.
+              C&apos;est ce montant exact qui détermine le nombre de votes : 5 000 GNF = 1 vote,
+              20 000 GNF = 5 votes, 35 000 GNF = 10 votes. Un montant inférieur ne donne pas plus de
+              votes.
             </p>
           </div>
         )}

@@ -4,7 +4,6 @@ export interface VotePack {
   amount: number;
   label: string;
   note: string;
-  highlight?: boolean;
 }
 
 export const VOTE_CURRENCY = "GNF";
@@ -18,7 +17,6 @@ export const votePacks: VotePack[] = [
     amount: 20000,
     label: "5 votes",
     note: "4 000 GNF / vote",
-    highlight: true,
   },
   { id: "pack-10", votes: 10, amount: 35000, label: "10 votes", note: "3 500 GNF / vote" },
 ];

@@ -12,9 +12,7 @@ export function VotePacks({
   candidateName: string;
   packs: VotePack[];
 }) {
-  const [selected, setSelected] = useState(
-    packs.find((pack) => pack.highlight)?.id ?? packs[0]?.id ?? "",
-  );
+  const [selected, setSelected] = useState(packs[0]?.id ?? "");
   const [email, setEmail] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);

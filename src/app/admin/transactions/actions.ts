@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { votePacks } from "@/lib/payments/packs";
 
 function refreshVotePages() {
   revalidatePath("/admin/transactions");
@@ -25,7 +26,7 @@ export async function approveManualOrderAction(formData: FormData) {
   const admin = createAdminClient();
   const { data: order } = await admin
     .from("vote_orders")
-    .select("reference, amount, provider, status, provider_ref")
+    .select("reference, amount, votes, provider, status, provider_ref")
     .eq("reference", reference)
     .maybeSingle();
 
@@ -33,14 +34,30 @@ export async function approveManualOrderAction(formData: FormData) {
     redirect("/admin/transactions?error=order");
   }
 
-  if (amountReceived !== Number(order.amount)) {
+  const receivedPack = votePacks.find((pack) => pack.amount === amountReceived);
+  if (!receivedPack) {
     redirect("/admin/transactions?error=amount");
+  }
+
+  const adjusted =
+    Number(order.amount) !== receivedPack.amount || Number(order.votes) !== receivedPack.votes;
+
+  if (adjusted) {
+    const { error: updateError } = await admin
+      .from("vote_orders")
+      .update({ amount: receivedPack.amount, votes: receivedPack.votes })
+      .eq("reference", order.reference)
+      .eq("status", "pending");
+
+    if (updateError) {
+      redirect("/admin/transactions?error=order");
+    }
   }
 
   const { data: result, error } = await admin.rpc("credit_vote_order", {
     p_reference: order.reference,
     p_provider_ref: order.provider_ref ?? order.reference,
-    p_amount: amountReceived,
+    p_amount: receivedPack.amount,
   });
 
   if (error || (result !== "ok" && result !== "already_paid")) {
@@ -48,7 +65,7 @@ export async function approveManualOrderAction(formData: FormData) {
   }
 
   refreshVotePages();
-  redirect("/admin/transactions?credited=1");
+  redirect(adjusted ? "/admin/transactions?credited=adjusted" : "/admin/transactions?credited=1");
 }
 
 export async function rejectManualOrderAction(formData: FormData) {

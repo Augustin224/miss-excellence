@@ -68,18 +68,24 @@ export default async function AdminTransactionsPage({
   const votesSold = paid.reduce((sum, order) => sum + Number(order.votes), 0);
   const pending = orders.filter((order) => order.status === "pending").length;
 
-  const flash = flags.credited
-    ? { tone: "success", text: "Paiement validé, les votes ont été crédités." }
-    : flags.rejected
-      ? { tone: "muted", text: "Commande rejetée. Aucun vote crédité." }
-      : flags.error === "amount"
-        ? {
-            tone: "danger",
-            text: "Montant reçu incorrect : la commande n'a pas été créditée. Vérifiez le reçu de l'opérateur.",
-          }
-        : flags.error
-          ? { tone: "danger", text: "L'opération n'a pas pu aboutir. Vérifiez la commande." }
-          : null;
+  const flash =
+    flags.credited === "adjusted"
+      ? {
+          tone: "success",
+          text: "Paiement validé : le nombre de votes a été calculé d'après le montant réellement reçu.",
+        }
+      : flags.credited
+        ? { tone: "success", text: "Paiement validé, les votes ont été crédités." }
+        : flags.rejected
+          ? { tone: "muted", text: "Commande rejetée. Aucun vote crédité." }
+          : flags.error === "amount"
+            ? {
+                tone: "danger",
+                text: "Montant invalide : saisissez un montant correspondant à un pack (5 000, 20 000 ou 35 000 GNF). Aucun vote n'a été crédité.",
+              }
+            : flags.error
+              ? { tone: "danger", text: "L'opération n'a pas pu aboutir. Vérifiez la commande." }
+              : null;
 
   return (
     <div>
@@ -212,7 +218,7 @@ export default async function AdminTransactionsPage({
                               <input type="hidden" name="reference" value={order.reference} />
                               <label className="block">
                                 <span className="mb-1 block text-[0.6rem] uppercase tracking-[0.14em] text-ink-muted">
-                                  Montant reçu (GNF)
+                                  Montant réellement reçu (GNF)
                                 </span>
                                 <input
                                   type="number"
@@ -221,9 +227,14 @@ export default async function AdminTransactionsPage({
                                   min={1}
                                   step={1}
                                   inputMode="numeric"
-                                  placeholder="0"
-                                  className="w-28 border border-sand bg-ivory px-2 py-1 text-sm text-ink focus:border-gold focus:outline-none"
+                                  placeholder="Lire le reçu"
+                                  autoComplete="off"
+                                  className="w-32 border border-sand bg-ivory px-2 py-1 text-sm text-ink focus:border-gold focus:outline-none"
                                 />
+                                <span className="mt-1 block text-[0.6rem] text-ink-muted">
+                                  Ne pas recopier l&apos;attendu : 5 000 = 1 vote, 20 000 = 5, 35 000
+                                  = 10.
+                                </span>
                               </label>
                               <button
                                 type="submit"
@@ -256,10 +267,10 @@ export default async function AdminTransactionsPage({
       )}
 
       <p className="mt-5 text-xs leading-relaxed text-ink-muted">
-        Avant de valider une commande Mobile Money, saisissez le montant exact réellement reçu
-        (vérifié dans Orange Money ou MTN MoMo). Si le montant ne correspond pas à celui de la
-        commande, le crédit est refusé. Un identifiant de transaction ne peut être utilisé qu&apos;une
-        seule fois. Les commandes CinetPay sont confirmées automatiquement par leur notification.
+        Le nombre de votes est calculé d&apos;après le montant réellement reçu : 5 000 GNF = 1 vote,
+        20 000 GNF = 5 votes, 35 000 GNF = 10 votes. Saisissez le montant lu sur le reçu, sans
+        recopier l&apos;attendu. Un identifiant de transaction ne peut être utilisé qu&apos;une seule
+        fois. Les commandes CinetPay sont confirmées automatiquement par leur notification.
       </p>
     </div>
   );
