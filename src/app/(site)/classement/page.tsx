@@ -10,7 +10,9 @@ export const metadata: Metadata = { title: "Classement du public" };
 export default async function ClassementPage() {
   const [settings, candidates] = await Promise.all([getSettings(), getApprovedCandidates()]);
   const published = settings.showPublicRanking && settings.showVoteCounts;
-  const ranked = [...candidates].sort((a, b) => b.voteCount - a.voteCount);
+  const ranked = [...candidates].sort(
+    (a, b) => b.likeCount + b.voteCount - (a.likeCount + a.voteCount),
+  );
 
   return (
     <div className="container-page py-14 lg:py-20">
@@ -18,8 +20,8 @@ export default async function ClassementPage() {
         <p className="eyebrow">Le public</p>
         <h1 className="mt-3 section-title">Classement des votes</h1>
         <p className="mt-4 text-ink-soft">
-          Suivez la progression des candidates au fil des votes. Un vote par adresse e-mail toutes
-          les 12 heures.
+          Suivez la progression des candidates au fil des likes. Un like par personne et par
+          candidate, sans inscription.
         </p>
       </header>
 
@@ -78,10 +80,15 @@ export default async function ClassementPage() {
                   </span>
                 </span>
                 <span className="shrink-0 text-right">
-                  <span className="block font-serif text-2xl">{candidate.voteCount}</span>
+                  <span className="block font-serif text-2xl">{candidate.likeCount}</span>
                   <span className="block text-[0.65rem] uppercase tracking-[0.16em] text-ink-muted">
-                    votes
+                    {candidate.likeCount > 1 ? "likes" : "like"}
                   </span>
+                  {candidate.voteCount > 0 && (
+                    <span className="mt-0.5 block text-[0.65rem] text-gold">
+                      + {candidate.voteCount} {candidate.voteCount > 1 ? "votes" : "vote"}
+                    </span>
+                  )}
                 </span>
               </Link>
             );

@@ -106,8 +106,8 @@ export function VotePacks({
 
         <p className="text-center text-xs leading-relaxed text-ink-muted">
           Paiement sécurisé par CinetPay : Orange Money, MTN MoMo et cartes bancaires selon votre
-          pays. Les votes sont ajoutés dès confirmation du paiement. Le vote gratuit (1 par 12 h)
-          reste disponible.
+          pays. Les votes sont ajoutés dès confirmation du paiement. Le like gratuit (1 par
+          personne) reste disponible.
         </p>
       </form>
     </div>

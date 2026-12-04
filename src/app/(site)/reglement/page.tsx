@@ -41,24 +41,26 @@ export default async function ReglementPage() {
         </section>
 
         <section data-reveal>
-          <h2 className="font-serif text-2xl text-ink">3. Vote du public</h2>
+          <h2 className="font-serif text-2xl text-ink">3. Like et vote du public</h2>
           <p className="mt-3">
-            Le vote est ouvert aux visiteurs du site, sans création de compte. Une même adresse
-            e-mail ne peut voter qu&apos;une fois toutes les 12 heures. L&apos;organisation peut
-            suspendre ou clôturer le vote à tout moment.
+            Chaque visiteur peut liker une candidate d&apos;un simple clic, sans création de compte.
+            Un même navigateur ne peut liker qu&apos;une fois chaque candidate. Le nombre de likes
+            est public et entre dans le classement du public. L&apos;organisation peut suspendre ou
+            clôturer les likes à tout moment.
           </p>
           <p className="mt-3">
             Des votes supplémentaires peuvent être achetés par mobile money (Orange Money Guinée,
             MTN MoMo Ghana) ou par carte bancaire internationale (Visa, Mastercard). Le votant paie
             le montant indiqué, puis renseigne l&apos;identifiant de transaction : le comité vérifie
             le paiement et crédite les votes sous 24 heures. Pour les cartes, un lien de paiement
-            sécurisé est transmis par WhatsApp depuis n&apos;importe quel pays. Les votes achetés ne
-            sont pas soumis à la limite de 12 heures du vote gratuit. Les achats sont définitifs et
-            non remboursables, sauf défaillance technique de notre part.
+            sécurisé est transmis par WhatsApp depuis n&apos;importe quel pays. Les votes achetés
+            s&apos;ajoutent aux likes et ne sont pas soumis à la limite d&apos;un like par
+            navigateur. Les achats sont définitifs et non remboursables, sauf défaillance technique
+            de notre part.
           </p>
           <p className="mt-3">
-            Toute tentative de fraude (automatisation, adresses jetables en série, manipulation)
-            peut entraîner l&apos;annulation des votes concernés.
+            Toute tentative de fraude (automatisation, likes en série, manipulation) peut entraîner
+            l&apos;annulation des likes concernés.
           </p>
         </section>
 

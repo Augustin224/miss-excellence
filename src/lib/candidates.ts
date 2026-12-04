@@ -3,9 +3,11 @@ import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
 import { getSignedPhotoUrls } from "@/lib/photos";
+import { getLikeCounts, getPaidVoteCounts } from "@/lib/likes";
 import type { CandidatePhoto, CandidatePublic } from "@/lib/types";
 
 export interface PublicCandidateView extends CandidatePublic {
+  likeCount: number;
   voteCount: number;
   photos: string[];
 }
@@ -27,24 +29,23 @@ export const getApprovedCandidates = cache(async (): Promise<PublicCandidateView
   if (candidates.length === 0) return [];
 
   const ids = candidates.map((candidate) => candidate.id);
-  const [{ data: photos }, { data: totals }] = await Promise.all([
+  const [{ data: photos }, likeMap, paidMap] = await Promise.all([
     supabase
       .from("candidate_photos")
       .select("id, candidate_id, storage_path, position")
       .in("candidate_id", ids)
       .order("position", { ascending: true }),
-    supabase.from("candidate_vote_totals").select("candidate_id, vote_count").in("candidate_id", ids),
+    getLikeCounts(ids),
+    getPaidVoteCounts(ids),
   ]);
 
   const photoRows = (photos ?? []) as CandidatePhoto[];
   const urlMap = await getSignedPhotoUrls(photoRows.map((photo) => photo.storage_path));
-  const totalMap = new Map(
-    (totals ?? []).map((row) => [row.candidate_id as string, Number(row.vote_count)]),
-  );
 
   return candidates.map((candidate) => ({
     ...candidate,
-    voteCount: totalMap.get(candidate.id) ?? 0,
+    likeCount: likeMap.get(candidate.id) ?? 0,
+    voteCount: paidMap.get(candidate.id) ?? 0,
     photos: photoRows
       .filter((photo) => photo.candidate_id === candidate.id)
       .map((photo) => urlMap.get(photo.storage_path))
@@ -66,17 +67,14 @@ export const getCandidateBySlug = cache(async (slug: string) => {
   if (!candidate) return null;
 
   const typed = candidate as CandidatePublic;
-  const [{ data: photos }, { data: total }] = await Promise.all([
+  const [{ data: photos }, likeMap, paidMap] = await Promise.all([
     supabase
       .from("candidate_photos")
       .select("id, candidate_id, storage_path, position")
       .eq("candidate_id", typed.id)
       .order("position", { ascending: true }),
-    supabase
-      .from("candidate_vote_totals")
-      .select("vote_count")
-      .eq("candidate_id", typed.id)
-      .maybeSingle(),
+    getLikeCounts([typed.id]),
+    getPaidVoteCounts([typed.id]),
   ]);
 
   const photoRows = (photos ?? []) as CandidatePhoto[];
@@ -84,16 +82,16 @@ export const getCandidateBySlug = cache(async (slug: string) => {
 
   return {
     ...typed,
-    voteCount: Number(total?.vote_count ?? 0),
+    likeCount: likeMap.get(typed.id) ?? 0,
+    voteCount: paidMap.get(typed.id) ?? 0,
     photos: photoRows
       .map((photo) => urlMap.get(photo.storage_path))
       .filter((url): url is string => Boolean(url)),
   };
 });
 
-export async function getTotalVotes() {
+export async function getTotalLikes() {
   if (!isSupabaseConfigured) return 0;
-  const supabase = await createClient();
-  const { data } = await supabase.from("candidate_vote_totals").select("vote_count");
-  return (data ?? []).reduce((sum, row) => sum + Number(row.vote_count), 0);
+  const candidates = await getApprovedCandidates();
+  return candidates.reduce((sum, candidate) => sum + candidate.likeCount, 0);
 }

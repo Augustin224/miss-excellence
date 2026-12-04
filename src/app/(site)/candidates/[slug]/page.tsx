@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { getCandidateBySlug } from "@/lib/candidates";
 import { getSettings } from "@/lib/settings";
 import { isCinetPayConfigured } from "@/lib/env";
+import { getVisitorId, hasLiked } from "@/lib/likes";
 import { votePacks } from "@/lib/payments/packs";
-import { VoteForm } from "@/components/vote-form";
+import { LikeButton } from "@/components/like-button";
 import { VotePacks } from "@/components/vote-packs";
 import { ManualVotePacks } from "@/components/manual-vote-packs";
 import { ArrowLeftIcon, HeartIcon, MapPinIcon } from "@/components/icons";
@@ -25,6 +26,9 @@ export default async function CandidatePage({ params }: { params: Promise<{ slug
   const [candidate, settings] = await Promise.all([getCandidateBySlug(slug), getSettings()]);
 
   if (!candidate) notFound();
+
+  const visitorId = await getVisitorId();
+  const liked = visitorId ? await hasLiked(candidate.id, visitorId) : false;
 
   const [mainPhoto, ...otherPhotos] = candidate.photos;
 
@@ -101,24 +105,33 @@ export default async function CandidatePage({ params }: { params: Promise<{ slug
           </div>
 
           {settings.showVoteCounts && (
-            <div className="mt-5 flex items-center justify-between border border-sand bg-cream px-4 py-3.5 sm:mt-7 sm:px-5 sm:py-4">
-              <span className="inline-flex items-center gap-2 text-sm text-ink-soft">
-                <HeartIcon className="h-4 w-4 text-bordeaux" />
-                Votes du public
-              </span>
-              <span className="font-serif text-2xl">
-                {candidate.voteCount}{" "}
-                <span className="text-sm text-ink-muted">
-                  {candidate.voteCount > 1 ? "votes" : "vote"}
+            <div className="mt-5 border border-sand bg-cream px-4 py-3.5 sm:mt-7 sm:px-5 sm:py-4">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-sm text-ink-soft">
+                  <HeartIcon className="h-4 w-4 text-bordeaux" />
+                  Likes du public
                 </span>
-              </span>
+                <span className="font-serif text-2xl">
+                  {candidate.likeCount}{" "}
+                  <span className="text-sm text-ink-muted">
+                    {candidate.likeCount > 1 ? "likes" : "like"}
+                  </span>
+                </span>
+              </div>
+              {candidate.voteCount > 0 && (
+                <p className="mt-1 text-right text-xs text-ink-muted">
+                  + {candidate.voteCount} {candidate.voteCount > 1 ? "votes payants" : "vote payant"}
+                </p>
+              )}
             </div>
           )}
 
           <div className="mt-6">
-            <VoteForm
+            <LikeButton
               candidateId={candidate.id}
               candidateName={candidate.display_name}
+              initialCount={candidate.likeCount}
+              initialLiked={liked}
               votingOpen={settings.votingOpen}
             />
           </div>
@@ -144,9 +157,8 @@ export default async function CandidatePage({ params }: { params: Promise<{ slug
           )}
 
           <p className="mt-5 text-xs leading-relaxed text-ink-muted">
-            Le vote gratuit est limité à un vote par adresse e-mail toutes les 12 heures. Les
-            données des votants ne sont jamais publiées et ne servent qu&apos;au contrôle
-            d&apos;unicité.
+            Un like gratuit par personne et par candidate, sans inscription. Les votes payants
+            s&apos;ajoutent aux likes et comptent aussi dans le classement.
           </p>
         </div>
       </div>

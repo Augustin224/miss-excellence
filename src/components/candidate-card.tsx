@@ -33,7 +33,10 @@ export function CandidateCard({
         {showVotes && (
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 border border-sand/80 bg-ivory/95 px-2.5 py-1 text-[0.68rem] font-semibold text-ink sm:bottom-4 sm:left-4 sm:px-3 sm:py-1.5">
             <HeartIcon className="h-3.5 w-3.5 text-bordeaux" />
-            {candidate.voteCount} {candidate.voteCount > 1 ? "votes" : "vote"}
+            {candidate.likeCount} {candidate.likeCount > 1 ? "likes" : "like"}
+            {candidate.voteCount > 0 && (
+              <span className="text-ink-muted">· +{candidate.voteCount}</span>
+            )}
           </span>
         )}
       </div>

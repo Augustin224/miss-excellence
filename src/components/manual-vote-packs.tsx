@@ -275,7 +275,7 @@ export function ManualVotePacks({
           >
             WhatsApp {manualPayment.whatsappLabel}
           </a>
-          . Le vote gratuit reste disponible.
+          . Le like gratuit reste disponible.
         </p>
       </form>
     </div>

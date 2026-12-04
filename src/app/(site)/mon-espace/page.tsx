@@ -4,6 +4,7 @@ import { requireRole, getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getSignedPhotoUrls } from "@/lib/photos";
 import { getSettings } from "@/lib/settings";
+import { getLikeCount, getPaidVoteCount } from "@/lib/likes";
 import { formatDateFr } from "@/lib/format";
 import { StatusBadge } from "@/components/status-badge";
 import { HeartIcon } from "@/components/icons";
@@ -111,7 +112,7 @@ export default async function MonEspacePage({
     );
   }
 
-  const [{ data: details }, { data: photoRows }, { data: total }] = await Promise.all([
+  const [{ data: details }, { data: photoRows }, likeCount, paidVotes] = await Promise.all([
     supabase
       .from("candidate_details")
       .select("candidate_id, first_name, last_name, phone, birth_date, address, instagram, motivation")
@@ -122,11 +123,8 @@ export default async function MonEspacePage({
       .select("id, candidate_id, storage_path, position")
       .eq("candidate_id", candidate.id)
       .order("position", { ascending: true }),
-    supabase
-      .from("candidate_vote_totals")
-      .select("vote_count")
-      .eq("candidate_id", candidate.id)
-      .maybeSingle(),
+    getLikeCount(candidate.id),
+    getPaidVoteCount(candidate.id),
   ]);
 
   const typedDetails = details as CandidateDetails | null;
@@ -141,7 +139,6 @@ export default async function MonEspacePage({
   const maxBirthDate = new Date(new Date().setFullYear(new Date().getFullYear() - 18))
     .toISOString()
     .slice(0, 10);
-  const voteCount = Number(total?.vote_count ?? 0);
 
   return (
     <div className="container-page py-12 lg:py-16">
@@ -183,9 +180,14 @@ export default async function MonEspacePage({
                 </Link>
                 {settings.showVoteCounts && (
                   <span className="inline-flex items-center gap-2 text-sm text-ink-soft">
-                    <HeartIcon className="h-4 w-4 text-bordeaux" />
-                    <strong className="font-serif text-xl text-ink">{voteCount}</strong>
-                    {voteCount > 1 ? "votes" : "vote"}
+                    <HeartIcon className="h-4 w-4 text-bordeaux" filled />
+                    <strong className="font-serif text-xl text-ink">{likeCount}</strong>
+                    {likeCount > 1 ? "likes" : "like"}
+                    {paidVotes > 0 && (
+                      <span className="text-xs text-ink-muted">
+                        + {paidVotes} {paidVotes > 1 ? "votes payants" : "vote payant"}
+                      </span>
+                    )}
                   </span>
                 )}
               </div>

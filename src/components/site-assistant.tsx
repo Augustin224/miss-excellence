@@ -61,8 +61,8 @@ const rules: Rule[] = [
   {
     keywords: ["vote", "voter", "soutenir", "soutien", "suffrage", "electeur"],
     answer: {
-      text: "Le vote du public est gratuit : 1 vote par adresse e-mail toutes les 12 heures. Choisissez votre candidate, indiquez votre e-mail, puis validez avec le code à 6 chiffres reçu par e-mail. Des packs de votes supplémentaires seront bientôt disponibles.",
-      link: { href: "/candidates", label: "Voter pour une candidate" },
+      text: "Le like du public est gratuit : cliquez sur « Liker » la candidate de votre choix, sans inscription. Un like par personne et par candidate. Des votes supplémentaires peuvent être achetés par Orange Money, MTN MoMo ou carte bancaire.",
+      link: { href: "/candidates", label: "Liker une candidate" },
     },
   },
   {
@@ -88,7 +88,7 @@ const rules: Rule[] = [
   {
     keywords: ["classement", "resultat", "tete", "score", "rang"],
     answer: {
-      text: "Le classement du public affiche les candidates par nombre de votes. Il est distinct des notes du jury, qui restent privées.",
+      text: "Le classement du public affiche les candidates par nombre de likes, votes payants inclus. Il est distinct des notes du jury, qui restent privées.",
       link: { href: "/classement", label: "Voir le classement" },
     },
   },

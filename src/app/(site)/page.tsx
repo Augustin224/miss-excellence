@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getApprovedCandidates, getTotalVotes } from "@/lib/candidates";
+import { getApprovedCandidates, getTotalLikes } from "@/lib/candidates";
 import { getSettings } from "@/lib/settings";
 import { getActiveCriteria } from "@/lib/criteria";
 import { CandidateCard } from "@/components/candidate-card";
@@ -20,7 +20,7 @@ const steps = [
   {
     number: "03",
     title: "Vote du public",
-    text: "Chaque visiteur soutient sa favorite, une fois par e-mail et par période de 12 heures.",
+    text: "Chaque visiteur like sa favorite d'un simple clic, sans inscription. Un like par personne et par candidate.",
   },
   {
     number: "04",
@@ -30,11 +30,11 @@ const steps = [
 ];
 
 export default async function HomePage() {
-  const [settings, candidates, criteria, totalVotes] = await Promise.all([
+  const [settings, candidates, criteria, totalLikes] = await Promise.all([
     getSettings(),
     getApprovedCandidates(),
     getActiveCriteria(),
-    getTotalVotes(),
+    getTotalLikes(),
   ]);
 
   const preview = candidates.slice(0, 3);
@@ -96,9 +96,9 @@ export default async function HomePage() {
               </div>
               <div>
                 <dt className="whitespace-nowrap text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-ink-muted sm:text-[0.65rem] sm:tracking-[0.18em]">
-                  Votes exprimés
+                  Likes
                 </dt>
-                <dd className="mt-1 font-serif text-3xl">{totalVotes}</dd>
+                <dd className="mt-1 font-serif text-3xl">{totalLikes}</dd>
               </div>
               <div>
                 <dt className="whitespace-nowrap text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-ink-muted sm:text-[0.65rem] sm:tracking-[0.18em]">
@@ -280,7 +280,7 @@ export default async function HomePage() {
             <div className="mt-7 flex flex-wrap gap-6 text-sm">
               <span className="inline-flex items-center gap-2 text-ink-soft">
                 <HeartIcon className="h-4 w-4 text-bordeaux" />
-                1 vote gratuit / 12 h / e-mail
+                1 like gratuit / personne
               </span>
               <span className="inline-flex items-center gap-2 text-ink-soft">
                 <span className="text-gold">—</span>

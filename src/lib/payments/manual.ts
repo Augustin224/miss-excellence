@@ -15,7 +15,7 @@ export const manualPayment = {
     },
     "mtn-momo-gh": {
       label: "MTN MoMo Ghana",
-      number: "+233 53 16 91 086",
+      number: "+233 59 155 8732",
       currency: "GHS",
       note: "Envoyez l'équivalent en cedis ; le comité confirme le taux par WhatsApp avant l'envoi.",
     },
