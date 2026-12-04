@@ -7,10 +7,12 @@ export function VotePacks({
   candidateId,
   candidateName,
   packs,
+  embedded = false,
 }: {
   candidateId: string;
   candidateName: string;
   packs: VotePack[];
+  embedded?: boolean;
 }) {
   const [selected, setSelected] = useState(packs[0]?.id ?? "");
   const [email, setEmail] = useState("");
@@ -44,7 +46,7 @@ export function VotePacks({
   }
 
   return (
-    <div className="card p-6">
+    <div className={embedded ? "" : "card p-6"}>
       <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold">
         Votes supplémentaires
       </p>

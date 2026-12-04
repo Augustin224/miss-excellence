@@ -136,29 +136,50 @@ export default async function CandidatePage({ params }: { params: Promise<{ slug
             />
           </div>
 
-          {settings.votingOpen && settings.paidVotingOpen && isCinetPayConfigured && (
-            <div className="mt-6">
-              <VotePacks
-                candidateId={candidate.id}
-                candidateName={candidate.display_name}
-                packs={votePacks}
-              />
-            </div>
-          )}
-
-          {settings.votingOpen && settings.paidVotingOpen && !isCinetPayConfigured && (
-            <div className="mt-6">
-              <ManualVotePacks
-                candidateId={candidate.id}
-                candidateName={candidate.display_name}
-                packs={votePacks}
-              />
-            </div>
+          {settings.votingOpen && settings.paidVotingOpen && (
+            <details className="group mt-6 border border-sand bg-cream/40">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 sm:px-5 [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span className="block text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-gold">
+                    Optionnel
+                  </span>
+                  <span className="mt-1 block font-serif text-lg leading-tight">
+                    Soutenir davantage
+                  </span>
+                  <span className="mt-0.5 block text-xs text-ink-muted">
+                    Acheter des votes supplémentaires par mobile money ou carte
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold/40 text-lg text-gold transition group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <div className="border-t border-sand p-4 sm:p-5">
+                {isCinetPayConfigured ? (
+                  <VotePacks
+                    candidateId={candidate.id}
+                    candidateName={candidate.display_name}
+                    packs={votePacks}
+                    embedded
+                  />
+                ) : (
+                  <ManualVotePacks
+                    candidateId={candidate.id}
+                    candidateName={candidate.display_name}
+                    packs={votePacks}
+                    embedded
+                  />
+                )}
+              </div>
+            </details>
           )}
 
           <p className="mt-5 text-xs leading-relaxed text-ink-muted">
-            Un like gratuit par personne et par candidate, sans inscription. Les votes payants
-            s&apos;ajoutent aux likes et comptent aussi dans le classement.
+            Le like est immédiat et gratuit : un clic suffit, sans inscription. Les votes payants
+            sont optionnels et s&apos;ajoutent aux likes.
           </p>
         </div>
       </div>

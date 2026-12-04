@@ -87,8 +87,8 @@ export function LikeButton({
           disabled={liked || pending}
           className={
             liked
-              ? "btn inline-flex items-center gap-2 border border-bordeaux/30 bg-bordeaux/8 text-bordeaux"
-              : "btn btn-primary inline-flex items-center gap-2"
+              ? "btn inline-flex w-full items-center justify-center gap-2 border border-bordeaux/30 bg-bordeaux/8 text-bordeaux sm:w-auto"
+              : "btn btn-primary inline-flex w-full items-center justify-center gap-2 sm:w-auto"
           }
         >
           <HeartIcon className={liked ? "h-4 w-4 text-bordeaux" : "h-4 w-4"} filled={liked} />
@@ -99,8 +99,7 @@ export function LikeButton({
       {error && <p className="mt-3 text-sm text-danger">{error}</p>}
 
       <p className="mt-4 text-xs leading-relaxed text-ink-muted">
-        Un like par personne, sans inscription. Le compteur est public et compte pour le classement.
-        Les votes payants restent disponibles pour soutenir davantage.
+        Un like par personne, sans inscription. Le compteur est public.
       </p>
     </div>
   );

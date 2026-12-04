@@ -14,10 +14,12 @@ export function ManualVotePacks({
   candidateId,
   candidateName,
   packs,
+  embedded = false,
 }: {
   candidateId: string;
   candidateName: string;
   packs: VotePack[];
+  embedded?: boolean;
 }) {
   const [selected, setSelected] = useState(packs[0]?.id ?? "");
   const [operator, setOperator] = useState<ManualOperator>(MANUAL_OPERATORS[0]);
@@ -63,7 +65,7 @@ export function ManualVotePacks({
 
   if (reference) {
     return (
-      <div className="card p-6">
+      <div className={embedded ? "" : "card p-6"}>
         <span className="grid h-11 w-11 place-items-center rounded-full bg-success/10 text-success">
           <HeartIcon className="h-5 w-5" />
         </span>
@@ -90,7 +92,7 @@ export function ManualVotePacks({
   }
 
   return (
-    <div className="card p-5 sm:p-6">
+    <div className={embedded ? "" : "card p-5 sm:p-6"}>
       <div className="flex items-center gap-3">
         <span className="grid h-10 w-10 place-items-center rounded-full bg-bordeaux/8 text-bordeaux">
           <HeartIcon className="h-5 w-5" />

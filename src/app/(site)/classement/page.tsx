@@ -18,7 +18,7 @@ export default async function ClassementPage() {
     <div className="container-page py-14 lg:py-20">
       <header className="max-w-2xl" data-reveal>
         <p className="eyebrow">Le public</p>
-        <h1 className="mt-3 section-title">Classement des votes</h1>
+        <h1 className="mt-3 section-title">Classement du public</h1>
         <p className="mt-4 text-ink-soft">
           Suivez la progression des candidates au fil des likes. Un like par personne et par
           candidate, sans inscription.

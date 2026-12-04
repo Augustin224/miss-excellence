@@ -60,7 +60,7 @@ export default async function HomePage() {
                     settings.votingOpen ? "bg-success" : "bg-ink-muted"
                   }`}
                 />
-                {settings.votingOpen ? "Votes ouverts" : "Votes bientôt ouverts"}
+                {settings.votingOpen ? "Likes ouverts" : "Likes bientôt ouverts"}
               </span>
             </div>
 

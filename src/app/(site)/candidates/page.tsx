@@ -27,7 +27,7 @@ export default async function CandidatesPage() {
         </span>
         <span className="h-1 w-1 rounded-full bg-gold/60" />
         <span className={settings.votingOpen ? "text-success" : ""}>
-          {settings.votingOpen ? "Votes du public ouverts" : "Votes du public fermés"}
+          {settings.votingOpen ? "Likes du public ouverts" : "Likes du public fermés"}
         </span>
       </div>
 
