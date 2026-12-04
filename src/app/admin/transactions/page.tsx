@@ -4,6 +4,7 @@ import { env, isCinetPayConfigured } from "@/lib/env";
 import { formatDateTimeFr } from "@/lib/format";
 import { formatGnf } from "@/lib/payments/packs";
 import { EmptyState } from "@/components/empty-state";
+import { approveManualOrderAction, rejectManualOrderAction } from "./actions";
 
 export const metadata: Metadata = { title: "Transactions" };
 
@@ -13,6 +14,8 @@ type OrderRow = {
   votes: number;
   amount: number;
   currency: string;
+  provider: string;
+  provider_ref: string | null;
   status: "pending" | "paid" | "failed";
   created_at: string;
   paid_at: string | null;
@@ -31,7 +34,16 @@ function candidateName(order: OrderRow) {
   return embed?.display_name ?? "—";
 }
 
-export default async function AdminTransactionsPage() {
+function providerLabel(provider: string) {
+  return provider === "manual" ? "Mobile Money" : "CinetPay";
+}
+
+export default async function AdminTransactionsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ credited?: string; rejected?: string; error?: string }>;
+}) {
+  const flags = await searchParams;
   if (!env.serviceRoleKey) {
     return (
       <EmptyState
@@ -45,7 +57,7 @@ export default async function AdminTransactionsPage() {
   const { data } = await admin
     .from("vote_orders")
     .select(
-      "reference, email, votes, amount, currency, status, created_at, paid_at, candidates(display_name)",
+      "reference, email, votes, amount, currency, provider, provider_ref, status, created_at, paid_at, candidates(display_name)",
     )
     .order("created_at", { ascending: false })
     .limit(100);
@@ -56,6 +68,14 @@ export default async function AdminTransactionsPage() {
   const votesSold = paid.reduce((sum, order) => sum + Number(order.votes), 0);
   const pending = orders.filter((order) => order.status === "pending").length;
 
+  const flash = flags.credited
+    ? { tone: "success", text: "Paiement validé, les votes ont été crédités." }
+    : flags.rejected
+      ? { tone: "muted", text: "Commande rejetée. Aucun vote crédité." }
+      : flags.error
+        ? { tone: "danger", text: "L'opération n'a pas pu aboutir. Vérifiez la commande." }
+        : null;
+
   return (
     <div>
       <header className="flex flex-wrap items-end justify-between gap-4">
@@ -63,20 +83,39 @@ export default async function AdminTransactionsPage() {
           <p className="eyebrow">Paiements</p>
           <h1 className="mt-2 font-serif text-4xl">Transactions</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
-            Achats de votes réglés par mobile money ou carte via CinetPay. Les 100 dernières
-            commandes sont affichées.
+            Achats de votes réglés par mobile money ou carte. Les commandes Mobile Money sont à
+            vérifier avant validation ; les paiements CinetPay sont confirmés automatiquement.
           </p>
         </div>
-        <span
-          className={`badge ${
-            isCinetPayConfigured
-              ? "border border-success/25 bg-success/10 text-success"
-              : "border border-ink/10 bg-cream text-ink-muted"
+        <div className="flex flex-col items-start gap-2 sm:items-end">
+          <span
+            className={`badge ${
+              isCinetPayConfigured
+                ? "border border-success/25 bg-success/10 text-success"
+                : "border border-ink/10 bg-cream text-ink-muted"
+            }`}
+          >
+            CinetPay {isCinetPayConfigured ? "configuré" : "non configuré"}
+          </span>
+          <span className="badge border border-gold/30 bg-gold/10 text-gold">
+            Mobile Money actif
+          </span>
+        </div>
+      </header>
+
+      {flash && (
+        <p
+          className={`mt-5 border px-4 py-3 text-sm ${
+            flash.tone === "success"
+              ? "border-success/25 bg-success/10 text-success"
+              : flash.tone === "danger"
+                ? "border-danger/25 bg-danger/10 text-danger"
+                : "border-sand bg-cream text-ink-soft"
           }`}
         >
-          CinetPay {isCinetPayConfigured ? "configuré" : "non configuré"}
-        </span>
-      </header>
+          {flash.text}
+        </p>
+      )}
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="card p-5">
@@ -91,14 +130,14 @@ export default async function AdminTransactionsPage() {
             Votes vendus
           </p>
           <p className="mt-2 font-serif text-3xl">{votesSold}</p>
-          <p className="mt-1 text-xs text-ink-muted">Crédités automatiquement</p>
+          <p className="mt-1 text-xs text-ink-muted">Après validation des paiements</p>
         </div>
         <div className="card p-5">
           <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-ink-muted">
             En attente
           </p>
           <p className="mt-2 font-serif text-3xl">{pending}</p>
-          <p className="mt-1 text-xs text-ink-muted">Non confirmées par CinetPay</p>
+          <p className="mt-1 text-xs text-ink-muted">À vérifier par le comité</p>
         </div>
         <div className="card p-5">
           <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-ink-muted">
@@ -119,26 +158,34 @@ export default async function AdminTransactionsPage() {
       ) : (
         <section className="card mt-8 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[52rem] text-left text-sm">
+            <table className="w-full min-w-[64rem] text-left text-sm">
               <thead className="border-b border-sand bg-cream/50 text-[0.62rem] uppercase tracking-[0.16em] text-ink-muted">
                 <tr>
                   <th className="px-5 py-3 font-semibold">Référence</th>
                   <th className="px-5 py-3 font-semibold">Candidate</th>
                   <th className="px-5 py-3 font-semibold">E-mail</th>
+                  <th className="px-5 py-3 font-semibold">Moyen</th>
+                  <th className="px-5 py-3 font-semibold">N° transaction</th>
                   <th className="px-5 py-3 font-semibold">Votes</th>
                   <th className="px-5 py-3 font-semibold">Montant</th>
                   <th className="px-5 py-3 font-semibold">Statut</th>
                   <th className="px-5 py-3 font-semibold">Date</th>
+                  <th className="px-5 py-3 font-semibold">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-sand">
                 {orders.map((order) => {
                   const style = statusStyles[order.status] ?? statusStyles.pending;
+                  const isManualPending = order.provider === "manual" && order.status === "pending";
                   return (
                     <tr key={order.reference}>
                       <td className="px-5 py-3 font-mono text-xs text-ink-soft">{order.reference}</td>
                       <td className="px-5 py-3">{candidateName(order)}</td>
                       <td className="px-5 py-3 break-all text-ink-soft">{order.email}</td>
+                      <td className="px-5 py-3 whitespace-nowrap">{providerLabel(order.provider)}</td>
+                      <td className="px-5 py-3 font-mono text-xs break-all text-ink-soft">
+                        {order.provider_ref ?? "—"}
+                      </td>
                       <td className="px-5 py-3">{order.votes}</td>
                       <td className="px-5 py-3 whitespace-nowrap">
                         {formatGnf(Number(order.amount))}
@@ -148,6 +195,32 @@ export default async function AdminTransactionsPage() {
                       </td>
                       <td className="px-5 py-3 whitespace-nowrap text-xs text-ink-muted">
                         {formatDateTimeFr(order.paid_at ?? order.created_at)}
+                      </td>
+                      <td className="px-5 py-3">
+                        {isManualPending ? (
+                          <div className="flex gap-2">
+                            <form action={approveManualOrderAction}>
+                              <input type="hidden" name="reference" value={order.reference} />
+                              <button
+                                type="submit"
+                                className="badge border border-success/30 bg-success/10 text-success transition hover:bg-success/20"
+                              >
+                                Valider
+                              </button>
+                            </form>
+                            <form action={rejectManualOrderAction}>
+                              <input type="hidden" name="reference" value={order.reference} />
+                              <button
+                                type="submit"
+                                className="badge border border-danger/30 bg-danger/10 text-danger transition hover:bg-danger/20"
+                              >
+                                Rejeter
+                              </button>
+                            </form>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-ink-muted">—</span>
+                        )}
                       </td>
                     </tr>
                   );
@@ -159,9 +232,9 @@ export default async function AdminTransactionsPage() {
       )}
 
       <p className="mt-5 text-xs leading-relaxed text-ink-muted">
-        Une commande « en attente » est confirmée automatiquement par la notification CinetPay. En
-        cas de doute, vérifiez la transaction dans le tableau de bord CinetPay avant toute
-        intervention manuelle.
+        Avant de valider une commande Mobile Money, vérifiez le n° de transaction et le montant reçu
+        dans l&apos;application Orange Money ou MTN MoMo. Les commandes CinetPay sont confirmées
+        automatiquement par leur notification.
       </p>
     </div>
   );

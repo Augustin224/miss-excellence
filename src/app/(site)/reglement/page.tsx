@@ -43,18 +43,17 @@ export default async function ReglementPage() {
         <section data-reveal>
           <h2 className="font-serif text-2xl text-ink">3. Vote du public</h2>
           <p className="mt-3">
-            Le vote est ouvert aux visiteurs du site, sans création de compte. Chaque vote est
-            confirmé par un code envoyé par e-mail. Une même adresse e-mail ne peut voter
-            qu&apos;une fois toutes les 12 heures. L&apos;organisation peut suspendre ou clôturer le
-            vote à tout moment.
+            Le vote est ouvert aux visiteurs du site, sans création de compte. Une même adresse
+            e-mail ne peut voter qu&apos;une fois toutes les 12 heures. L&apos;organisation peut
+            suspendre ou clôturer le vote à tout moment.
           </p>
           <p className="mt-3">
-            Des votes supplémentaires peuvent être achetés par mobile money (Orange Money, MTN
-            MoMo) ou par carte bancaire via notre prestataire de paiement CinetPay. Le montant et
-            le nombre de votes sont affichés avant le paiement ; les votes achetés sont crédités
-            automatiquement après confirmation de la transaction et ne sont pas soumis à la limite
-            de 12 heures du vote gratuit. Les achats sont définitifs et non remboursables, sauf
-            défaillance technique de notre part.
+            Des votes supplémentaires peuvent être achetés par mobile money (Orange Money Guinée,
+            MTN MoMo Ghana). Le votant envoie le montant au numéro indiqué, puis renseigne
+            l&apos;identifiant de transaction : le comité vérifie le paiement et crédite les votes
+            sous 24 heures. Les votes achetés ne sont pas soumis à la limite de 12 heures du vote
+            gratuit. Le paiement par carte bancaire sera ajouté prochainement. Les achats sont
+            définitifs et non remboursables, sauf défaillance technique de notre part.
           </p>
           <p className="mt-3">
             Toute tentative de fraude (automatisation, adresses jetables en série, manipulation)

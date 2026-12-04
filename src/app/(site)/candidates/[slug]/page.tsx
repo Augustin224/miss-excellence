@@ -7,6 +7,7 @@ import { isCinetPayConfigured } from "@/lib/env";
 import { votePacks } from "@/lib/payments/packs";
 import { VoteForm } from "@/components/vote-form";
 import { VotePacks } from "@/components/vote-packs";
+import { ManualVotePacks } from "@/components/manual-vote-packs";
 import { ArrowLeftIcon, HeartIcon, MapPinIcon } from "@/components/icons";
 
 export async function generateMetadata({
@@ -133,31 +134,19 @@ export default async function CandidatePage({ params }: { params: Promise<{ slug
           )}
 
           {settings.votingOpen && settings.paidVotingOpen && !isCinetPayConfigured && (
-            <div className="mt-6 border border-sand bg-cream p-6">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold">
-                Votes supplémentaires
-              </p>
-              <p className="mt-1 font-serif text-xl leading-tight">Bientôt disponibles</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Les packs de votes payants (Orange Money, MTN MoMo et carte bancaire) seront
-                activés très prochainement. En attendant, utilisez le vote gratuit ci-dessus.
-              </p>
-              <ul className="mt-4 grid gap-2 text-sm text-ink-soft sm:grid-cols-3">
-                {votePacks.map((pack) => (
-                  <li key={pack.id} className="border border-sand px-3 py-2">
-                    <span className="block font-serif text-lg leading-none text-ink">
-                      {pack.label}
-                    </span>
-                    <span className="mt-1 block text-xs text-ink-muted">{pack.note}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-6">
+              <ManualVotePacks
+                candidateId={candidate.id}
+                candidateName={candidate.display_name}
+                packs={votePacks}
+              />
             </div>
           )}
 
           <p className="mt-5 text-xs leading-relaxed text-ink-muted">
-            Le vote gratuit est vérifié par e-mail. Les données des votants ne sont jamais publiées
-            et ne servent qu&apos;au contrôle d&apos;unicité.
+            Le vote gratuit est limité à un vote par adresse e-mail toutes les 12 heures. Les
+            données des votants ne sont jamais publiées et ne servent qu&apos;au contrôle
+            d&apos;unicité.
           </p>
         </div>
       </div>
