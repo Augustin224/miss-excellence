@@ -17,7 +17,10 @@ export async function approveManualOrderAction(formData: FormData) {
   await requireRole("admin");
 
   const reference = String(formData.get("reference") ?? "").trim();
-  if (!reference) redirect("/admin/transactions?error=order");
+  const amountReceived = Number(formData.get("amountReceived"));
+  if (!reference || !Number.isInteger(amountReceived) || amountReceived <= 0) {
+    redirect("/admin/transactions?error=amount");
+  }
 
   const admin = createAdminClient();
   const { data: order } = await admin
@@ -30,10 +33,14 @@ export async function approveManualOrderAction(formData: FormData) {
     redirect("/admin/transactions?error=order");
   }
 
+  if (amountReceived !== Number(order.amount)) {
+    redirect("/admin/transactions?error=amount");
+  }
+
   const { data: result, error } = await admin.rpc("credit_vote_order", {
     p_reference: order.reference,
     p_provider_ref: order.provider_ref ?? order.reference,
-    p_amount: order.amount,
+    p_amount: amountReceived,
   });
 
   if (error || (result !== "ok" && result !== "already_paid")) {

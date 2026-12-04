@@ -72,9 +72,14 @@ export default async function AdminTransactionsPage({
     ? { tone: "success", text: "Paiement validé, les votes ont été crédités." }
     : flags.rejected
       ? { tone: "muted", text: "Commande rejetée. Aucun vote crédité." }
-      : flags.error
-        ? { tone: "danger", text: "L'opération n'a pas pu aboutir. Vérifiez la commande." }
-        : null;
+      : flags.error === "amount"
+        ? {
+            tone: "danger",
+            text: "Montant reçu incorrect : la commande n'a pas été créditée. Vérifiez le reçu de l'opérateur.",
+          }
+        : flags.error
+          ? { tone: "danger", text: "L'opération n'a pas pu aboutir. Vérifiez la commande." }
+          : null;
 
   return (
     <div>
@@ -198,9 +203,28 @@ export default async function AdminTransactionsPage({
                       </td>
                       <td className="px-5 py-3">
                         {isManualPending ? (
-                          <div className="flex gap-2">
-                            <form action={approveManualOrderAction}>
+                          <div className="space-y-2">
+                            <p className="text-[0.68rem] text-ink-muted">
+                              Attendu : <span className="font-medium text-ink">{formatGnf(Number(order.amount))}</span>{" "}
+                              pour {order.votes} {order.votes > 1 ? "votes" : "vote"}
+                            </p>
+                            <form action={approveManualOrderAction} className="flex flex-wrap items-end gap-2">
                               <input type="hidden" name="reference" value={order.reference} />
+                              <label className="block">
+                                <span className="mb-1 block text-[0.6rem] uppercase tracking-[0.14em] text-ink-muted">
+                                  Montant reçu (GNF)
+                                </span>
+                                <input
+                                  type="number"
+                                  name="amountReceived"
+                                  required
+                                  min={1}
+                                  step={1}
+                                  inputMode="numeric"
+                                  placeholder="0"
+                                  className="w-28 border border-sand bg-ivory px-2 py-1 text-sm text-ink focus:border-gold focus:outline-none"
+                                />
+                              </label>
                               <button
                                 type="submit"
                                 className="badge border border-success/30 bg-success/10 text-success transition hover:bg-success/20"
@@ -232,9 +256,10 @@ export default async function AdminTransactionsPage({
       )}
 
       <p className="mt-5 text-xs leading-relaxed text-ink-muted">
-        Avant de valider une commande Mobile Money, vérifiez le n° de transaction et le montant reçu
-        dans l&apos;application Orange Money ou MTN MoMo. Les commandes CinetPay sont confirmées
-        automatiquement par leur notification.
+        Avant de valider une commande Mobile Money, saisissez le montant exact réellement reçu
+        (vérifié dans Orange Money ou MTN MoMo). Si le montant ne correspond pas à celui de la
+        commande, le crédit est refusé. Un identifiant de transaction ne peut être utilisé qu&apos;une
+        seule fois. Les commandes CinetPay sont confirmées automatiquement par leur notification.
       </p>
     </div>
   );

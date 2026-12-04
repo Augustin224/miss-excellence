@@ -25,6 +25,7 @@ export function ManualVotePacks({
   const [operator, setOperator] = useState<ManualOperator>(MANUAL_OPERATORS[0]);
   const [email, setEmail] = useState("");
   const [transactionId, setTransactionId] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reference, setReference] = useState<string | null>(null);
@@ -70,8 +71,10 @@ export function ManualVotePacks({
         </span>
         <p className="mt-4 font-serif text-2xl">Commande enregistrée</p>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-          Référence <span className="font-mono text-ink">{reference}</span>. Le comité vérifie votre
-          paiement sous 24 h, puis vos votes seront ajoutés automatiquement pour {candidateName}.
+          Référence <span className="font-mono text-ink">{reference}</span>. Montant attendu :{" "}
+          <span className="font-medium text-ink">{pack ? formatGnf(pack.amount) : ""}</span> pour{" "}
+          <span className="font-medium text-ink">{pack?.votes}</span> vote(s). Le comité contrôle le
+          montant reçu (sous 24 h) avant de créditer les votes pour {candidateName}.
         </p>
         <a
           href={`${manualPayment.whatsapp}?text=${encodeURIComponent(
@@ -110,7 +113,10 @@ export function ManualVotePacks({
               <button
                 type="button"
                 key={item.id}
-                onClick={() => setSelected(item.id)}
+                onClick={() => {
+                  setSelected(item.id);
+                  setConfirmed(false);
+                }}
                 aria-pressed={active}
                 className={`rounded-xl border px-3 py-3 text-left transition ${
                   active
@@ -126,6 +132,23 @@ export function ManualVotePacks({
           })}
         </div>
 
+        {pack && (
+          <div className="border border-gold/40 bg-gold/8 px-4 py-3 text-sm leading-relaxed">
+            <p>
+              Montant à envoyer :{" "}
+              <span className="font-serif text-xl text-ink">{formatGnf(pack.amount)}</span> pour{" "}
+              <span className="font-medium text-ink">
+                {pack.votes} {pack.votes > 1 ? "votes" : "vote"}
+              </span>
+              .
+            </p>
+            <p className="mt-1 text-xs text-ink-soft">
+              C&apos;est ce montant exact qui détermine le nombre de votes. Un montant inférieur ne
+              donne pas plus de votes : la commande sera refusée.
+            </p>
+          </div>
+        )}
+
         <div>
           <p className="label">Moyen de paiement</p>
           <div className="grid gap-2 sm:grid-cols-3">
@@ -136,7 +159,10 @@ export function ManualVotePacks({
                 <button
                   type="button"
                   key={id}
-                  onClick={() => setOperator(id)}
+                  onClick={() => {
+                    setOperator(id);
+                    setConfirmed(false);
+                  }}
                   aria-pressed={active}
                   className={`rounded-xl border px-3 py-3 text-left transition ${
                     active
@@ -260,7 +286,26 @@ export function ManualVotePacks({
 
         {error && <p className="text-sm text-danger">{error}</p>}
 
-        <button type="submit" className="btn btn-primary w-full" disabled={pending || !pack}>
+        <label className="flex items-start gap-2 border border-sand bg-cream/70 px-3 py-3 text-xs leading-relaxed text-ink-soft">
+          <input
+            type="checkbox"
+            required
+            checked={confirmed}
+            onChange={(event) => setConfirmed(event.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[#c9a24b]"
+          />
+          <span>
+            {operator === "mtn-momo-gh"
+              ? `J'ai envoyé l'équivalent en cedis convenu avec le comité pour ${pack ? pack.votes : 0} vote(s).`
+              : `J'ai envoyé exactement ${pack ? formatGnf(pack.amount) : ""} avec l'identifiant ci-dessus.`}
+          </span>
+        </label>
+
+        <button
+          type="submit"
+          className="btn btn-primary w-full"
+          disabled={pending || !pack || !confirmed}
+        >
           {pending ? "Enregistrement…" : "J'ai payé, enregistrer ma commande"}
         </button>
 

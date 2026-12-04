@@ -123,6 +123,9 @@ export async function addLike(candidateId: string, visitorId: string): Promise<b
     source: "free",
   });
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (error.code === "23505") return false;
+    throw new Error(error.message);
+  }
   return true;
 }

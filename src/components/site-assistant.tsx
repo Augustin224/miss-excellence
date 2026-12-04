@@ -61,7 +61,7 @@ const rules: Rule[] = [
   {
     keywords: ["vote", "voter", "soutenir", "soutien", "suffrage", "electeur"],
     answer: {
-      text: "Le like du public est gratuit : cliquez sur « Liker » la candidate de votre choix, sans inscription. Un like par personne et par candidate. Des votes supplémentaires peuvent être achetés par Orange Money, MTN MoMo ou carte bancaire.",
+      text: "Le like du public est gratuit : cliquez sur « Liker » la candidate de votre choix, sans inscription. Un like par personne et par candidate. Des votes supplémentaires peuvent être achetés par Orange Money, MTN MoMo ou carte bancaire : envoyez le montant exact du pack, puis saisissez l'identifiant de transaction. Un identifiant ne peut servir qu'une seule fois et le montant reçu est contrôlé avant crédit.",
       link: { href: "/candidates", label: "Liker une candidate" },
     },
   },

@@ -87,31 +87,47 @@ export async function POST(request: Request) {
     const { data: existing } = await admin
       .from("vote_orders")
       .select("reference")
-      .eq("provider", "manual")
       .eq("provider_ref", transactionId)
       .maybeSingle();
 
     if (existing) {
       return NextResponse.json(
-        { error: "Cette transaction a déjà été enregistrée." },
+        {
+          error:
+            "Cet identifiant de transaction a déjà été utilisé. Un identifiant ne peut servir qu'une seule fois.",
+        },
         { status: 409 },
       );
     }
 
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-    const { count } = await admin
-      .from("vote_orders")
-      .select("id", { count: "exact", head: true })
-      .eq("email", email)
-      .eq("status", "pending")
-      .gte("created_at", since);
+    const [{ count: pendingCount }, { count: dailyCount }] = await Promise.all([
+      admin
+        .from("vote_orders")
+        .select("id", { count: "exact", head: true })
+        .eq("email", email)
+        .eq("status", "pending")
+        .gte("created_at", since),
+      admin
+        .from("vote_orders")
+        .select("id", { count: "exact", head: true })
+        .eq("email", email)
+        .gte("created_at", since),
+    ]);
 
-    if ((count ?? 0) >= 3) {
+    if ((pendingCount ?? 0) >= 3) {
       return NextResponse.json(
         {
           error:
             "Vous avez déjà plusieurs commandes en attente. Contactez le comité sur WhatsApp avant d'en envoyer une nouvelle.",
         },
+        { status: 429 },
+      );
+    }
+
+    if ((dailyCount ?? 0) >= 10) {
+      return NextResponse.json(
+        { error: "Limite de 10 commandes par adresse e-mail toutes les 24 heures atteinte." },
         { status: 429 },
       );
     }
@@ -131,6 +147,15 @@ export async function POST(request: Request) {
     });
 
     if (insertError) {
+      if (insertError.code === "23505") {
+        return NextResponse.json(
+          {
+            error:
+              "Cet identifiant de transaction a déjà été utilisé. Un identifiant ne peut servir qu'une seule fois.",
+          },
+          { status: 409 },
+        );
+      }
       return NextResponse.json(
         { error: "La commande n'a pas pu être créée. Réessayez." },
         { status: 500 },

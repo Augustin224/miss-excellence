@@ -51,12 +51,14 @@ export default async function ReglementPage() {
           <p className="mt-3">
             Des votes supplémentaires peuvent être achetés par mobile money (Orange Money Guinée,
             MTN MoMo Ghana) ou par carte bancaire internationale (Visa, Mastercard). Le votant paie
-            le montant indiqué, puis renseigne l&apos;identifiant de transaction : le comité vérifie
-            le paiement et crédite les votes sous 24 heures. Pour les cartes, un lien de paiement
-            sécurisé est transmis par WhatsApp depuis n&apos;importe quel pays. Les votes achetés
-            s&apos;ajoutent aux likes et ne sont pas soumis à la limite d&apos;un like par
-            navigateur. Les achats sont définitifs et non remboursables, sauf défaillance technique
-            de notre part.
+            le montant exact du pack choisi, puis renseigne l&apos;identifiant de transaction : le
+            comité vérifie le montant réellement reçu et crédite les votes sous 24 heures. Un
+            identifiant de transaction ne peut être utilisé qu&apos;une seule fois. Si le montant
+            reçu ne correspond pas au pack, la commande n&apos;est pas créditée. Pour les cartes, un
+            lien de paiement sécurisé est transmis par WhatsApp depuis n&apos;importe quel pays. Les
+            votes achetés s&apos;ajoutent aux likes et ne sont pas soumis à la limite d&apos;un like
+            par navigateur. Les achats sont définitifs et non remboursables, sauf défaillance
+            technique de notre part.
           </p>
           <p className="mt-3">
             Toute tentative de fraude (automatisation, likes en série, manipulation) peut entraîner
