@@ -127,17 +127,39 @@ export async function POST(request: Request) {
     }
 
     if (!emailed) {
-      if (process.env.NODE_ENV === "production") {
-        await admin.from("vote_codes").delete().eq("email", email);
-        return NextResponse.json(
-          {
-            error:
-              "Le vote par e-mail n'est pas encore activé. Merci de réessayer plus tard.",
-          },
-          { status: 503 },
-        );
+      if (process.env.NODE_ENV !== "production") {
+        return NextResponse.json({ ok: true, devCode: code });
       }
-      return NextResponse.json({ ok: true, devCode: code });
+
+      // Tant que l'envoi d'e-mails n'est pas configuré, on enregistre le vote
+      // directement en s'appuyant sur la limite 12 h par e-mail de cast_vote.
+      await admin.from("vote_codes").delete().eq("email", email);
+
+      const { data: result, error } = await admin.rpc("cast_vote", {
+        p_email: email,
+        p_candidate_id: candidateId,
+      });
+
+      if (error || result !== "ok") {
+        switch (result) {
+          case "closed":
+            return NextResponse.json({ error: "Les votes du public sont fermés." }, { status: 403 });
+          case "already_voted":
+            return NextResponse.json(
+              { error: "Vous avez déjà voté au cours des dernières 12 heures." },
+              { status: 429 },
+            );
+          case "not_found":
+            return NextResponse.json({ error: "Candidate introuvable." }, { status: 404 });
+          default:
+            return NextResponse.json(
+              { error: "Le vote n'a pas pu être enregistré. Réessayez." },
+              { status: 500 },
+            );
+        }
+      }
+
+      return NextResponse.json({ ok: true, directVote: true });
     }
 
     return NextResponse.json({ ok: true });

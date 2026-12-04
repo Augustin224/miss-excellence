@@ -38,6 +38,11 @@ export function VoteForm({
         setError(data.error ?? "Une erreur est survenue.");
         return;
       }
+      if (data.directVote) {
+        setStage("done");
+        router.refresh();
+        return;
+      }
       setStage("code");
       if (data.devCode) {
         setDevCode(data.devCode);
@@ -133,10 +138,10 @@ export function VoteForm({
           </div>
           {error && <p className="text-sm text-danger">{error}</p>}
           <button type="submit" className="btn btn-primary w-full" disabled={pending}>
-            {pending ? "Envoi du code…" : "Recevoir mon code de vote"}
+            {pending ? "Enregistrement…" : `Voter pour ${candidateName}`}
           </button>
           <p className="text-center text-xs leading-relaxed text-ink-muted">
-            Un code à 6 chiffres vous sera envoyé. Un vote gratuit par e-mail toutes les 12 heures.
+            Un vote gratuit par adresse e-mail toutes les 12 heures.
           </p>
         </form>
       ) : (
