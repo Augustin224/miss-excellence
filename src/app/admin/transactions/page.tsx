@@ -35,7 +35,7 @@ function candidateName(order: OrderRow) {
 }
 
 function providerLabel(provider: string) {
-  return provider === "manual" ? "Mobile Money" : "CinetPay";
+  return provider === "manual" ? "Paiement manuel" : "CinetPay";
 }
 
 export default async function AdminTransactionsPage({

@@ -1,4 +1,4 @@
-export const MANUAL_OPERATORS = ["orange-money-gn", "mtn-momo-gh"] as const;
+export const MANUAL_OPERATORS = ["orange-money-gn", "mtn-momo-gh", "card-international"] as const;
 
 export type ManualOperator = (typeof MANUAL_OPERATORS)[number];
 
@@ -18,6 +18,12 @@ export const manualPayment = {
       number: "+233 53 16 91 086",
       currency: "GHS",
       note: "Envoyez l'équivalent en cedis ; le comité confirme le taux par WhatsApp avant l'envoi.",
+    },
+    "card-international": {
+      label: "Carte bancaire (international)",
+      number: "",
+      currency: "GNF",
+      note: "Demandez le lien de paiement sécurisé sur WhatsApp, réglez par Visa ou Mastercard depuis n'importe quel pays, puis revenez avec l'identifiant de transaction.",
     },
   },
 } as const;

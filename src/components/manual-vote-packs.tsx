@@ -128,7 +128,7 @@ export function ManualVotePacks({
 
         <div>
           <p className="label">Moyen de paiement</p>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-3">
             {MANUAL_OPERATORS.map((id) => {
               const option = manualChannel(id);
               const active = id === operator;
@@ -145,7 +145,9 @@ export function ManualVotePacks({
                   }`}
                 >
                   <span className="block text-sm font-medium">{option.label}</span>
-                  <span className="mt-0.5 block text-xs text-ink-muted">{option.number}</span>
+                  <span className="mt-0.5 block text-xs text-ink-muted">
+                    {option.number || "Visa / Mastercard"}
+                  </span>
                 </button>
               );
             })}
@@ -153,33 +155,72 @@ export function ManualVotePacks({
         </div>
 
         <ol className="space-y-2 border border-sand bg-cream/70 px-4 py-4 text-sm leading-relaxed text-ink-soft">
-          <li>
-            <span className="font-medium text-ink">1.</span>{" "}
-            {operator === "mtn-momo-gh" ? (
-              <>
-                Envoyez l&apos;équivalent en cedis (GHS) de{" "}
-                <span className="font-medium text-ink">{pack ? formatGnf(pack.amount) : ""}</span> au{" "}
-                <span className="font-medium text-ink">{channel.number}</span> ({channel.label}).
-              </>
-            ) : (
-              <>
-                Envoyez{" "}
-                <span className="font-medium text-ink">{pack ? formatGnf(pack.amount) : ""}</span> au{" "}
-                <span className="font-medium text-ink">{channel.number}</span> ({channel.label}).
-              </>
-            )}
-          </li>
-          <li>
-            <span className="font-medium text-ink">2.</span> Vérifiez que le bénéficiaire affiché est{" "}
-            <span className="font-medium text-ink">{manualPayment.recipient}</span>.
-          </li>
+          {operator === "card-international" ? (
+            <>
+              <li>
+                <span className="font-medium text-ink">1.</span> Demandez le lien de paiement
+                sécurisé sur WhatsApp au{" "}
+                <span className="font-medium text-ink">{manualPayment.whatsappLabel}</span>.
+              </li>
+              <li>
+                <span className="font-medium text-ink">2.</span> Réglez{" "}
+                <span className="font-medium text-ink">{pack ? formatGnf(pack.amount) : ""}</span> par
+                carte Visa ou Mastercard ; le montant est débité en francs guinéens et converti par
+                votre banque.
+              </li>
+            </>
+          ) : (
+            <>
+              <li>
+                <span className="font-medium text-ink">1.</span>{" "}
+                {operator === "mtn-momo-gh" ? (
+                  <>
+                    Envoyez l&apos;équivalent en cedis (GHS) de{" "}
+                    <span className="font-medium text-ink">
+                      {pack ? formatGnf(pack.amount) : ""}
+                    </span>{" "}
+                    au <span className="font-medium text-ink">{channel.number}</span> (
+                    {channel.label}).
+                  </>
+                ) : (
+                  <>
+                    Envoyez{" "}
+                    <span className="font-medium text-ink">
+                      {pack ? formatGnf(pack.amount) : ""}
+                    </span>{" "}
+                    au <span className="font-medium text-ink">{channel.number}</span> (
+                    {channel.label}).
+                  </>
+                )}
+              </li>
+              <li>
+                <span className="font-medium text-ink">2.</span> Vérifiez que le bénéficiaire
+                affiché est{" "}
+                <span className="font-medium text-ink">{manualPayment.recipient}</span>.
+              </li>
+            </>
+          )}
           <li>
             <span className="font-medium text-ink">3.</span> Revenez ici avec l&apos;identifiant de
-            transaction reçu par SMS et remplissez le formulaire.
+            transaction reçu et remplissez le formulaire.
           </li>
         </ol>
 
-        <p className="text-xs leading-relaxed text-ink-muted">{channel.note}</p>
+        {operator === "card-international" ? (
+          <a
+            href={`${manualPayment.whatsapp}?text=${encodeURIComponent(
+              `Bonjour, je souhaite payer ${pack ? pack.votes : ""} vote(s) pour ${candidateName} (${pack ? formatGnf(pack.amount) : ""}) par carte bancaire.`,
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-outline w-full"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Demander le lien de paiement
+          </a>
+        ) : (
+          <p className="text-xs leading-relaxed text-ink-muted">{channel.note}</p>
+        )}
 
         <div>
           <label className="label" htmlFor="manual-email">

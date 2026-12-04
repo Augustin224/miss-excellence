@@ -49,11 +49,12 @@ export default async function ReglementPage() {
           </p>
           <p className="mt-3">
             Des votes supplémentaires peuvent être achetés par mobile money (Orange Money Guinée,
-            MTN MoMo Ghana). Le votant envoie le montant au numéro indiqué, puis renseigne
-            l&apos;identifiant de transaction : le comité vérifie le paiement et crédite les votes
-            sous 24 heures. Les votes achetés ne sont pas soumis à la limite de 12 heures du vote
-            gratuit. Le paiement par carte bancaire sera ajouté prochainement. Les achats sont
-            définitifs et non remboursables, sauf défaillance technique de notre part.
+            MTN MoMo Ghana) ou par carte bancaire internationale (Visa, Mastercard). Le votant paie
+            le montant indiqué, puis renseigne l&apos;identifiant de transaction : le comité vérifie
+            le paiement et crédite les votes sous 24 heures. Pour les cartes, un lien de paiement
+            sécurisé est transmis par WhatsApp depuis n&apos;importe quel pays. Les votes achetés ne
+            sont pas soumis à la limite de 12 heures du vote gratuit. Les achats sont définitifs et
+            non remboursables, sauf défaillance technique de notre part.
           </p>
           <p className="mt-3">
             Toute tentative de fraude (automatisation, adresses jetables en série, manipulation)
